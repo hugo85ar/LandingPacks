@@ -5,7 +5,7 @@
   var CONFIG = {
     mes: "diciembre",               // texto que ve la persona
     hasta: "2026-12-31",            // ultimo dia de la promo (despues se oculta solo)
-    lugaresTotales: 4,              // lugares con seguimiento cada 15 dias
+    lugaresTotales: 5,              // lugares con seguimiento cada 15 dias
     lugaresTomados: 0,              // actualizalo a mano cuando alguien compre
     urlLanding: "https://hugo85ar.github.io/LandingPacks/promoPack1",
     urlCuotas: "https://checkout.dodopayments.com/buy/pdt_0NlldeoXG6v18dWVqQqe9?quantity=1",
@@ -33,10 +33,20 @@
   }
 
   function mostrar() {
-    var quedan = Math.max(0, CONFIG.lugaresTotales - CONFIG.lugaresTomados);
-    var textoCupo = quedan > 0
-      ? "Quedan " + quedan + " de " + CONFIG.lugaresTotales + " lugares con seguimiento cercano cada 15 días este mes de " + CONFIG.mes + "."
-      : "Los lugares con seguimiento de " + CONFIG.mes + " ya se completaron.";
+    var total = CONFIG.lugaresTotales;
+    var tomados = Math.min(total, Math.max(0, CONFIG.lugaresTomados));
+    var quedan = total - tomados;
+    var puntos = "";
+    for (var i = 0; i < total; i++) {
+      puntos += '<span style="display:inline-block;width:12px;height:12px;border-radius:50%;margin:0 3px;background:' + (i < tomados ? '#C93A2E' : '#D9D9D9') + ';"></span>';
+    }
+    var textoCupo =
+      '<span style="display:block;font-size:13px;font-weight:700;">Premio para los primeros ' + total + ' alumnos que ingresan cada mes</span>' +
+      '<span style="display:block;margin:4px 0 8px;font-size:12px;font-weight:400;color:#444;">Seguimiento cercano cada 15 días durante ' + CONFIG.mes + '.</span>' +
+      '<span style="display:block;margin-bottom:6px;">' + puntos + '</span>' +
+      (quedan > 0
+        ? '<span style="display:block;font-size:15px;font-weight:800;">Lugares ocupados: ' + tomados + '/' + total + '</span>'
+        : '<span style="display:block;font-size:15px;font-weight:800;">Lugares completos: ' + total + '/' + total + '. Se abren de nuevo el mes que viene.</span>');
 
     var landing = CONFIG.urlLanding + "?utm_source=popup&utm_medium=web&utm_campaign=promoPack1";
 
