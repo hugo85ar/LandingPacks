@@ -5,7 +5,7 @@
   var CONFIG = {
     mes: "diciembre",               // texto que ve la persona
     hasta: "2026-12-31",            // ultimo dia de la promo (despues se oculta solo)
-    lugaresTotales: 5,              // lugares con seguimiento cada 15 dias
+    lugaresTotales: 4,              // lugares con seguimiento cada 15 dias
     lugaresTomados: 0,              // actualizalo a mano cuando alguien compre
     urlLanding: "https://hugo85ar.github.io/LandingPacks/promoPack1",
     urlCuotas: "https://checkout.dodopayments.com/buy/pdt_0NlldeoXG6v18dWVqQqe9?quantity=1",
