@@ -1,7 +1,8 @@
-/* Pop up promo Pack 1 - VERSION CORREGIDA v3
-   Subilo como popup-pack1-v3.js y cambia el src en tus paginas.
-   Cambio de esta version: sin repetir "Seguimiento cercano" 2 veces.
-   Y la frase "Quedan X lugares" ya maneja singular / plural. */
+/* Pop up promo Pack 1 - VERSION CORREGIDA v4
+   Subilo como popup-pack1-v4.js y cambia el src en tus paginas.
+   Cambio de esta version: si lugaresTomados = 0, no muestra "Quedan 5"
+   ni puntitos, para que no se note que todavia no entro nadie.
+   Cuando entra el primero, ahi si muestra "Quedan X" + puntitos. */
 (function () {
 
   var CONFIG = {
@@ -31,37 +32,34 @@
     try { localStorage.setItem("pack1PopupCerrado", String(Date.now())); } catch (e) {}
   }
 
-  // ===== TEXTO DEL CUPO - CORREGIDO =====
+  // ===== TEXTO DEL CUPO - CORREGIDO v4 =====
   function textoCupo() {
     var total = CONFIG.lugaresTotales;
     var tomados = Math.min(total, Math.max(0, CONFIG.lugaresTomados));
     var quedan = total - tomados;
 
-    // Linea 1: sin repetir "Seguimiento cercano"
     var titulo = '<span style="display:block;font-size:13px;font-weight:700;">Para los primeros ' + total + ' que entren en esta promo de diciembre</span>';
-    // Linea 2: aca si va "Seguimiento cercano", una sola vez
-    var detalle = '<span style="display:block;margin:4px 0 8px;font-size:12px;font-weight:400;color:#444;">Seguimiento cercano cada 15 días durante ' + CONFIG.mes + '.</span>';
+    var detalle = '<span style="display:block;margin:4px 0 0;font-size:12px;font-weight:400;color:#444;">Seguimiento cercano cada 15 días durante ' + CONFIG.mes + '.</span>';
 
-    // Linea 3: esta es la que cambia con lugaresTomados
-    var lineaQuedan = "";
-    if (quedan > 1) {
-      lineaQuedan = '<span style="display:block;font-size:15px;font-weight:800;">Quedan ' + quedan + ' lugares con seguimiento</span>';
-    } else if (quedan === 1) {
-      lineaQuedan = '<span style="display:block;font-size:15px;font-weight:800;">Queda 1 lugar con seguimiento</span>';
-    } else {
-      lineaQuedan = '<span style="display:block;font-size:15px;font-weight:800;">Lugares completos en esta promo.</span>';
+    // CORREGIDO: si todavia no entro nadie, no mostrar Quedan ni puntitos
+    if (tomados === 0) {
+      return titulo + detalle;
     }
 
-    // Puntos solo si ya entro alguien, para no mostrar 0/5
-    if (tomados === 0) {
-      return titulo + detalle + lineaQuedan;
+    var lineaQuedan = "";
+    if (quedan > 1) {
+      lineaQuedan = '<span style="display:block;margin-top:8px;font-size:15px;font-weight:800;">Quedan ' + quedan + ' lugares con seguimiento</span>';
+    } else if (quedan === 1) {
+      lineaQuedan = '<span style="display:block;margin-top:8px;font-size:15px;font-weight:800;">Queda 1 lugar con seguimiento</span>';
+    } else {
+      lineaQuedan = '<span style="display:block;margin-top:8px;font-size:15px;font-weight:800;">Lugares completos en esta promo.</span>';
     }
 
     var puntos = "";
     for (var i = 0; i < total; i++) {
       puntos += '<span style="display:inline-block;width:12px;height:12px;border-radius:50%;margin:0 3px;background:' + (i < tomados ? '#C93A2E' : '#D9D9D9') + ';"></span>';
     }
-    return titulo + detalle + '<span style="display:block;margin-bottom:6px;">' + puntos + '</span>' + lineaQuedan;
+    return titulo + detalle + '<span style="display:block;margin:8px 0 6px;">' + puntos + '</span>' + lineaQuedan;
   }
 
   function mostrar() {
